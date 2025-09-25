@@ -1,0 +1,2 @@
+rootProject.name = 'checkout-test-be'
+include 'app'
