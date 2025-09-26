@@ -37,14 +37,17 @@ public class CalculatorService {
 
         int unit = rule.unitPrice();
         int lineSubtotal = qty * unit;
+
         int remaining = qty;
         int lineDiscount = 0;
         List<AppliedSpecial> applied = new ArrayList<>();
 
-        List<Special> specials = rule.specials() == null ? List.of() : new ArrayList<>(rule.specials());
-        specials.sort((a, b) -> Integer.compare(b.qty(), a.qty())); // largest bundle first
+        // Null-safe and sort on a mutable copy (List.of() is immutable)
+        List<Special> specials = rule.specials() == null ? List.of() : rule.specials();
+        List<Special> sorted = new ArrayList<>(specials);
+        sorted.sort((a, b) -> Integer.compare(b.qty(), a.qty())); // largest bundle first
 
-        for (Special s : specials) {
+        for (Special s : sorted) {
             if (s.qty() <= 0) continue;
             int bundles = remaining / s.qty();
             if (bundles > 0) {
